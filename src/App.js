@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Quiz from "./components/Quiz";
+import Results from "./components/Results";
 
 function App() {
+  const [showResults, setShowResults] = useState(false);
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState([]);
+
+  const handleFinish = (qs, ans) => {
+    setQuestions(qs);
+    setAnswers(ans);
+    setShowResults(true);
+  };
+
+  const handleRestart = () => {
+    setShowResults(false);
+    setQuestions([]);
+    setAnswers([]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {showResults ? (
+        <Results
+          questions={questions}
+          answers={answers}
+          onRestart={handleRestart}
+        />
+      ) : (
+        <Quiz onFinish={handleFinish} />
+      )}
     </div>
   );
 }
